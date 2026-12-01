@@ -1098,3 +1098,54 @@ function initSmoothScroll() {
     });
   });
 }
+
+/* ==========================================================================
+   The Gap & Our Approach — Local Node orbit
+   Moves the five cards around the "Operating Unit" circle by updating only
+   their left/top, so the cards themselves never rotate. Pauses on hover,
+   off-screen, for reduced motion, and on the stacked mobile layout.
+   ========================================================================== */
+(function initGapNodeOrbit() {
+  const node = document.querySelector('.gap-node');
+  if (!node) return;
+
+  const items = Array.from(node.querySelectorAll('.gap-node-item'));
+  const RADIUS = 38;          // % of the square ring, matches the SVG circle r="38"
+  const SECONDS_PER_TURN = 40;
+  const START_ANGLES = items.map((_, i) => -90 + i * (360 / items.length));
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  let offset = 0;             // degrees travelled so far
+  let last = null;
+  let hovered = false;
+  let visible = true;
+
+  const place = () => {
+    items.forEach((item, i) => {
+      const a = (START_ANGLES[i] + offset) * Math.PI / 180;
+      item.style.left = (50 + RADIUS * Math.cos(a)) + '%';
+      item.style.top = (50 + RADIUS * Math.sin(a)) + '%';
+    });
+  };
+
+  const isStacked = () => getComputedStyle(items[0]).position === 'static';
+
+  const tick = (now) => {
+    if (last !== null && !hovered && visible && !reduceMotion.matches && !isStacked()) {
+      offset = (offset + (now - last) / 1000 * (360 / SECONDS_PER_TURN)) % 360;
+      place();
+    }
+    last = now;
+    requestAnimationFrame(tick);
+  };
+
+  node.addEventListener('mouseenter', () => { hovered = true; });
+  node.addEventListener('mouseleave', () => { hovered = false; });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(node);
+  }
+
+  place();
+  requestAnimationFrame(tick);
+})();
