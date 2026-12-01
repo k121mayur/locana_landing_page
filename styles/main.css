@@ -1032,6 +1032,13 @@ h2.section-title {
   margin-bottom: 4rem;
 }
 
+/* Footer with Services, Network and About only (index page) */
+@media (min-width: 1025px) {
+  .footer-top-grid--compact {
+    grid-template-columns: 1.6fr repeat(3, 1fr) 1.2fr;
+  }
+}
+
 .footer-logo-badge {
   display: inline-flex;
   align-items: center;
