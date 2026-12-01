@@ -2910,6 +2910,28 @@ h2.section-title {
   --conduit-navy: #0B2B6B;
 }
 
+/* Keep the long section title on a single line on tablet and desktop */
+.section-header.center.conduit-section-header {
+  max-width: none;
+}
+
+.conduit-section-header .section-title {
+  white-space: nowrap;
+  font-size: clamp(1.25rem, 2.6vw, 2.6rem);
+}
+
+.conduit-section-header .section-subtitle {
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (max-width: 640px) {
+  .conduit-section-header .section-title {
+    white-space: normal;
+  }
+}
+
 .conduit-grid {
   position: relative;
   display: grid;
