@@ -166,8 +166,6 @@ function initPlatformFilamentFlower() {
   const canvas = document.getElementById('platform-flower-canvas');
   const trackEl = document.getElementById('platform-orbit-track');
   const orbitItems = document.querySelectorAll('#platform-orbit-items .node-orbit-item');
-  const badgeTextEl = document.getElementById('platform-badge-text');
-  const badgeEl = document.getElementById('platform-badge');
   const titleEl = document.getElementById('platform-title');
   const descEl = document.getElementById('platform-desc');
   const capabilitiesEl = document.getElementById('platform-capabilities');
@@ -182,8 +180,6 @@ function initPlatformFilamentFlower() {
     {
       key: 'ground-truth',
       num: '01',
-      badge: 'Pillar 01 · Ground Truth',
-      badgeClass: 'badge-blue',
       strokeColor: '#173E9A',
       title: 'Ground Truth',
       desc: 'Reliable primary intelligence from the ground.',
@@ -198,8 +194,6 @@ function initPlatformFilamentFlower() {
     {
       key: 'access',
       num: '02',
-      badge: 'Pillar 02 · Access',
-      badgeClass: 'badge-blue',
       strokeColor: '#173E9A',
       title: 'Access',
       desc: 'Connect people to information, services, schemes and opportunities.',
@@ -213,8 +207,6 @@ function initPlatformFilamentFlower() {
     {
       key: 'connect',
       num: '03',
-      badge: 'Pillar 03 · Connect',
-      badgeClass: 'badge-amber',
       strokeColor: '#F28C28',
       title: 'Connect',
       desc: 'Meaningful connections between local ecosystems and institutions/markets.',
@@ -228,8 +220,6 @@ function initPlatformFilamentFlower() {
     {
       key: 'reach',
       num: '04',
-      badge: 'Pillar 04 · Reach',
-      badgeClass: 'badge-teal',
       strokeColor: '#008C7A',
       title: 'Reach',
       desc: 'Extend products, services and execution to the last mile.',
@@ -243,8 +233,6 @@ function initPlatformFilamentFlower() {
     {
       key: 'roots',
       num: '05',
-      badge: 'Pillar 05 · Roots',
-      badgeClass: 'badge-amber',
       strokeColor: '#F28C28',
       title: 'Roots',
       desc: 'Build durable local relationships and understand local ecosystems.',
@@ -258,8 +246,6 @@ function initPlatformFilamentFlower() {
     {
       key: 'sage',
       num: '06',
-      badge: 'Pillar 06 · Sage',
-      badgeClass: 'badge-purple',
       strokeColor: '#6D43B5',
       title: 'Sage',
       desc: 'Turn field knowledge into evidence, insight and better decisions.',
@@ -273,8 +259,6 @@ function initPlatformFilamentFlower() {
     {
       key: 'elevate',
       num: '07',
-      badge: 'Pillar 07 · Elevate',
-      badgeClass: 'badge-emerald',
       strokeColor: '#2E9E4D',
       title: 'Elevate',
       desc: 'Build local capability and create pathways to better work and outcomes.',
@@ -568,8 +552,6 @@ function initPlatformFilamentFlower() {
       detailsCard.style.transform = 'translateY(6px)';
 
       setTimeout(() => {
-        if (badgeTextEl) badgeTextEl.textContent = data.badge;
-        if (badgeEl) badgeEl.className = `wheel-details-badge badge ${data.badgeClass}`;
         if (titleEl) titleEl.textContent = data.title;
         if (descEl) descEl.textContent = data.desc;
 

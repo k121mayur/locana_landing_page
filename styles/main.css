@@ -1465,7 +1465,7 @@ h2.section-title {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: clamp(110px, 28%, 140px);
+  width: clamp(124px, 31%, 156px);
   aspect-ratio: 1;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #1A4A9E 0%, var(--gap-navy) 70%);
@@ -1476,6 +1476,24 @@ h2.section-title {
   justify-content: center;
   text-align: center;
   padding: 0.75rem;
+}
+
+.gap-node-core-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(34px, 28%, 42px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(6, 9, 17, 0.25);
+  margin-bottom: 0.35rem;
+}
+
+.gap-node-core-logo img {
+  width: 72%;
+  height: 72%;
+  object-fit: contain;
 }
 
 .gap-node-core-kicker {
@@ -2759,21 +2777,6 @@ h2.section-title {
   overflow: hidden;
 }
 
-.wheel-details-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 700;
-  padding: 0.25rem 0.75rem;
-  border-radius: var(--radius-full);
-  margin-bottom: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  width: fit-content;
-}
-
 .wheel-details-title {
   font-size: clamp(1.4rem, 2.5vw, 1.85rem);
   font-weight: 800;
@@ -3312,22 +3315,10 @@ h2.section-title {
   margin-bottom: 2px;
 }
 
-.center-core-label {
-  font-family: var(--font-display);
-  font-size: 0.75rem;
-  font-weight: 800;
-  color: var(--slate-900);
-  letter-spacing: 0.08em;
-  line-height: 1.2;
-}
-
-.center-core-sub {
-  font-family: var(--font-body);
-  font-size: 0.6rem;
-  color: var(--slate-500);
-  letter-spacing: 0.01em;
-  max-width: 96px;
-  line-height: 1.15;
+.center-core-logo {
+  display: block;
+  width: 100px;
+  height: auto;
 }
 
 /* Orbital Node Items along the circle outline */
@@ -3794,6 +3785,10 @@ h2.section-title {
   .node-orbit-center {
     width: 100px;
     height: 100px;
+  }
+
+  .center-core-logo {
+    width: 80px;
   }
 
   .node-hover-card {
