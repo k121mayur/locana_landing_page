@@ -33,66 +33,66 @@
     <path class="wheel-slice-wedge" id="slice-access" d="M 22.94 215.63 A 265 265 0 0 1 160.05 43.70 L 218.89 159.62 A 135 135 0 0 0 149.04 247.21 Z" fill="#FFA0A0" stroke="#FFFFFF" stroke-width="3" filter="url(#slice-shadow)" style="transition: all 0.3s ease; cursor: pointer;"/>
     </g>
     <g class="slice-label-group" data-target="ground-truth" style="pointer-events: none;">
-      <svg x="266" y="34" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B205C" stroke-width="2.2">
+      <svg x="266" y="40" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B205C" stroke-width="2.2">
         <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><path d="M9 11l2 2 4-4"/>
       </svg>
-      <text x="280" y="74" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#0B205C">Ground Truth</text>
-      <text x="280" y="90" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="#0F2C6B">Surveys • Audits • Monitoring</text>
-      <text x="280" y="104" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="#0F2C6B">Data • AI Annotation</text>
+      <text x="280" y="82" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#0B205C">Ground Truth</text>
+      <text x="280" y="98" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="#0F2C6B">Surveys • Audits • Monitoring</text>
+      <text x="280" y="111" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="#0F2C6B">Data • AI Annotation</text>
     </g>
     
     <g class="slice-label-group" data-target="elevate" style="pointer-events: none;">
-      <svg x="405" y="96" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#064E3B" stroke-width="2.2">
+      <svg x="422" y="114" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#064E3B" stroke-width="2.2">
         <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
       </svg>
-      <text x="419" y="138" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#064E3B">Elevate</text>
-      <text x="419" y="153" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="#065F46">Assess • Upskill • Empower</text>
-      <text x="419" y="167" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="#065F46">Train • Certify • Deploy</text>
+      <text x="436" y="156" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#064E3B">Elevate</text>
+      <text x="436" y="171" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="#065F46">Assess • Upskill • Empower</text>
+      <text x="436" y="184" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="#065F46">Train • Certify • Deploy</text>
     </g>
     
     <g class="slice-label-group" data-target="sage" style="pointer-events: none;">
-      <svg x="442" y="248" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4C1D95" stroke-width="2.2">
+      <svg x="461" y="283" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4C1D95" stroke-width="2.2">
         <path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/>
       </svg>
-      <text x="456" y="290" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#4C1D95">Sage</text>
-      <text x="456" y="306" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="#5B21B6">Expertise • Insights</text>
-      <text x="456" y="320" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="#5B21B6">Research • Advisory</text>
+      <text x="475" y="325" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#4C1D95">Sage</text>
+      <text x="475" y="341" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="#5B21B6">Expertise • Insights</text>
+      <text x="475" y="354" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="#5B21B6">Research • Advisory</text>
     </g>
     
     <g class="slice-label-group" data-target="roots" style="pointer-events: none;">
-      <svg x="353" y="418" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#78350F" stroke-width="2.2">
+      <svg x="353" y="420" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#78350F" stroke-width="2.2">
         <path d="M12 22v-9"/><path d="M12 13a5 5 0 0 0 5-5V4a5 5 0 0 0-5 5v4Z"/><path d="M12 13a5 5 0 0 1-5-5V4a5 5 0 0 1 5 5v4Z"/>
       </svg>
-      <text x="367" y="456" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#78350F">Roots</text>
-      <text x="367" y="472" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="#92400E">Discover • Strengthen</text>
-      <text x="367" y="486" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="#92400E">Communities • Institutions</text>
+      <text x="367" y="460" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#78350F">Roots</text>
+      <text x="367" y="476" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="#92400E">Discover • Strengthen</text>
+      <text x="367" y="489" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="#92400E">Communities • Institutions</text>
     </g>
     
     <g class="slice-label-group" data-target="reach" style="pointer-events: none;">
-      <svg x="179" y="418" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#164E63" stroke-width="2.2">
+      <svg x="179" y="420" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#164E63" stroke-width="2.2">
         <rect x="1" y="3" width="15" height="13" rx="2" ry="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
       </svg>
-      <text x="193" y="456" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#164E63">Reach</text>
-      <text x="193" y="472" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="#155E75">Deliver • Distribute • Logistics</text>
-      <text x="193" y="486" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="#155E75">Last-Mile • Fulfilment</text>
+      <text x="193" y="460" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#164E63">Reach</text>
+      <text x="193" y="476" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="#155E75">Deliver • Distribute • Logistics</text>
+      <text x="193" y="489" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="#155E75">Last-Mile • Fulfilment</text>
     </g>
     
     <g class="slice-label-group" data-target="connect" style="pointer-events: none;">
-      <svg x="90" y="248" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7C2D12" stroke-width="2.2">
+      <svg x="71" y="283" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7C2D12" stroke-width="2.2">
         <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
       </svg>
-      <text x="104" y="290" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#7C2D12">Connect</text>
-      <text x="104" y="306" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="#9A3412">Market • Partnerships</text>
-      <text x="104" y="320" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="#9A3412">Showcase • Networks</text>
+      <text x="85" y="325" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#7C2D12">Connect</text>
+      <text x="85" y="341" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="#9A3412">Market • Partnerships</text>
+      <text x="85" y="354" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="#9A3412">Showcase • Networks</text>
     </g>
     
     <g class="slice-label-group" data-target="access" style="pointer-events: none;">
-      <svg x="127" y="96" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7F1D1D" stroke-width="2.2">
+      <svg x="110" y="114" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7F1D1D" stroke-width="2.2">
         <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
       </svg>
-      <text x="141" y="138" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#7F1D1D">Access</text>
-      <text x="141" y="153" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="#991B1B">Link • Inclusion • Entitlements</text>
-      <text x="141" y="167" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="#991B1B">Information • Support</text>
+      <text x="124" y="156" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#7F1D1D">Access</text>
+      <text x="124" y="171" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="#991B1B">Link • Inclusion • Entitlements</text>
+      <text x="124" y="184" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="#991B1B">Information • Support</text>
     </g>
     
 <!-- Central White Hub -->
