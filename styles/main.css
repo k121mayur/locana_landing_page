@@ -2900,71 +2900,109 @@ h2.section-title {
   }
 }
 
-/* 4. Two-Sided Network Conduit: Who We Connect -> Locana -> Who We Reach */
+/* 4. Two-Sided Network Conduit: Who We Connect -> Locana -> Who We Reach
+   Hub-and-spoke layout: institution cards (teal) feed into the Locana hub,
+   which fans out to community cards (gold). Connector curves are drawn
+   into .conduit-links by scripts/interactive.js. */
+#who-we-connect {
+  --conduit-teal: #1AA59A;
+  --conduit-gold: #E2A93B;
+  --conduit-navy: #0B2B6B;
+}
+
 .conduit-grid {
+  position: relative;
   display: grid;
-  grid-template-columns: 1.15fr 0.95fr 1.15fr;
-  gap: 1.75rem;
-  align-items: stretch;
+  grid-template-columns: minmax(0, 1fr) 300px minmax(0, 1fr);
+  column-gap: clamp(3.5rem, 7vw, 6.5rem);
+  align-items: center;
+}
+
+.conduit-links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.conduit-links > path {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
 }
 
 .conduit-column {
-  background: #FFFFFF;
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-lg);
-  padding: 2rem;
-  box-shadow: var(--shadow-card);
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
 }
 
 .conduit-header-block {
-  margin-bottom: 1.5rem;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--border-light);
-}
-
-.conduit-header-block .badge {
-  margin-bottom: 0.5rem;
+  margin-bottom: 1rem;
+  text-align: center;
 }
 
 .conduit-header-block h3 {
-  font-size: 1.35rem;
-  color: var(--slate-900);
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
   font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--conduit-navy);
 }
+
+.conduit-left .conduit-header-block h3 { color: var(--conduit-teal); }
+.conduit-right .conduit-header-block h3 { color: #B97F12; }
 
 .conduit-list {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 1.15rem;
-  flex-grow: 1;
+  gap: 0.85rem;
 }
 
 .conduit-item {
   display: flex;
-  align-items: flex-start;
-  gap: 0.85rem;
+  align-items: center;
+  gap: 0.9rem;
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 0.95rem 1.1rem;
+  box-shadow: 0 2px 10px -2px rgba(11, 43, 107, 0.07);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.conduit-left .conduit-item { border-left: 4px solid var(--conduit-teal); }
+.conduit-right .conduit-item { border-right: 4px solid var(--conduit-gold); }
+
+.conduit-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px -6px rgba(11, 43, 107, 0.16);
 }
 
 .conduit-item-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-xs);
-  background: var(--blue-50);
-  color: var(--blue-600);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--conduit-navy);
+  color: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  margin-top: 0.1rem;
 }
 
 .conduit-item-text strong {
   display: block;
+  font-family: var(--font-display);
   font-size: 0.9375rem;
-  color: var(--slate-900);
+  font-weight: 700;
+  color: var(--brand-blue);
   line-height: 1.3;
   margin-bottom: 0.15rem;
 }
@@ -2976,71 +3014,120 @@ h2.section-title {
   line-height: 1.4;
 }
 
+/* Centre hub */
 .conduit-center-node {
-  background: linear-gradient(145deg, #0A0F1D, #111827);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: var(--radius-lg);
-  padding: 2.25rem 1.75rem;
-  color: #FFFFFF;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  text-align: center;
-  box-shadow: var(--shadow-floating);
   position: relative;
-}
-
-.conduit-center-node::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: var(--radius-lg);
-  padding: 1px;
-  background: linear-gradient(135deg, rgba(37, 99, 235, 0.5), rgba(5, 150, 105, 0.5));
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-}
-
-.conduit-center-logo {
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
+  text-align: center;
+  padding-top: 2.25rem;
+}
+
+.conduit-hub {
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  padding: 12px;
+  background: linear-gradient(145deg, #F2C66B, var(--conduit-gold) 55%, #C98A1C);
+  box-shadow: 0 0 0 10px rgba(226, 169, 59, 0.14), 0 22px 44px -14px rgba(11, 43, 107, 0.45);
+}
+
+.conduit-hub-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
   justify-content: center;
-  font-family: var(--font-display);
-  font-size: 1.85rem;
-  font-weight: 800;
-  color: #FFFFFF;
-  margin: 0.5rem 0 0.25rem 0;
-  letter-spacing: -0.02em;
+  padding: 1.75rem;
+}
+
+.conduit-hub-inner img {
+  width: 82%;
+  height: auto;
+  object-fit: contain;
 }
 
 .conduit-center-sub {
-  font-size: 0.8125rem;
-  color: rgba(248, 250, 252, 0.7);
-  line-height: 1.45;
-  margin-bottom: 1.5rem;
+  margin-top: 1.5rem;
+  font-size: 0.875rem;
+  color: var(--slate-600);
+  line-height: 1.55;
+  max-width: 290px;
 }
 
-.conduit-features-box {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: var(--radius-md);
-  padding: 1.25rem 1rem;
-  margin-bottom: 1.75rem;
-  text-align: left;
+/* Capability strip below the diagram */
+.conduit-strip {
+  margin-top: 3.5rem;
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  align-items: center;
+  gap: 2.25rem;
 }
 
-.conduit-feature-row {
+.conduit-steps {
+  list-style: none;
+  width: 100%;
+  max-width: 880px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  position: relative;
+}
+
+.conduit-steps::before {
+  content: '';
+  position: absolute;
+  top: 23px;
+  left: 12.5%;
+  right: 12.5%;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--conduit-teal), var(--conduit-navy) 50%, var(--conduit-gold));
+}
+
+.conduit-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
+  padding: 0 0.5rem;
+}
+
+.conduit-step-num {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--conduit-navy);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
   display: flex;
   align-items: center;
-  gap: 0.65rem;
-  font-size: 0.8125rem;
-  color: rgba(248, 250, 252, 0.9);
+  justify-content: center;
+  box-shadow: 0 0 0 4px #FFFFFF, 0 0 0 7px var(--conduit-teal);
+}
+
+.conduit-step:nth-child(2) .conduit-step-num { box-shadow: 0 0 0 4px #FFFFFF, 0 0 0 7px #1C6FA0; }
+.conduit-step:nth-child(3) .conduit-step-num { box-shadow: 0 0 0 4px #FFFFFF, 0 0 0 7px var(--conduit-navy); }
+.conduit-step:nth-child(4) .conduit-step-num { box-shadow: 0 0 0 4px #FFFFFF, 0 0 0 7px var(--conduit-gold); }
+
+.conduit-step-label {
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--brand-blue);
+  line-height: 1.35;
+  max-width: 170px;
+}
+
+.conduit-cta {
+  min-width: 240px;
 }
 
 /* 5. One Network. Multiple Services (8 Verticals Grid) */
@@ -4141,6 +4228,31 @@ h2.section-title {
 
   .conduit-grid {
     grid-template-columns: 1fr;
+    row-gap: 2rem;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .conduit-links {
+    display: none;
+  }
+
+  .conduit-center-node {
+    padding-top: 0;
+  }
+
+  .conduit-hub {
+    width: 220px;
+    height: 220px;
+  }
+
+  .conduit-steps {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 2rem;
+  }
+
+  .conduit-steps::before {
+    display: none;
   }
 
   .impact-trio-grid {

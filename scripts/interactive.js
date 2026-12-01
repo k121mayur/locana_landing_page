@@ -3,6 +3,7 @@
  * - Tier Earning Potential Calculator
  * - Institutional Field Deployment Estimator
  * - Dual-Mode Application Form Controller
+ * - Who We Connect → Locana → Who We Reach connector curves
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -10,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initFieldEstimator();
   initFormTabSwitcher();
   initFormSubmissions();
+  initConduitLinks();
 });
 
 /* ==========================================================================
@@ -174,4 +176,81 @@ function initFormSubmissions() {
       }, 1000);
     });
   });
+}
+
+/* ==========================================================================
+   5. Who We Connect → Locana → Who We Reach connector curves
+   Draws a curve from each left card into the hub and from the hub out to
+   each right card. Hidden by CSS on stacked (mobile) layouts.
+   ========================================================================== */
+function initConduitLinks() {
+  const grid = document.querySelector('#who-we-connect .conduit-grid');
+  const svg = grid && grid.querySelector('.conduit-links');
+  const hub = grid && grid.querySelector('.conduit-hub');
+  if (!svg || !hub) return;
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const TEAL = '#1AA59A';
+  const GOLD = '#E2A93B';
+
+  // Max angle (from horizontal) at which a curve may meet the hub, so curves
+  // arrive from the sides and never cross the text beneath the hub.
+  const MAX_ANGLE = (38 * Math.PI) / 180;
+
+  const draw = () => {
+    if (getComputedStyle(svg).display === 'none') return;
+    const g = grid.getBoundingClientRect();
+    const h = hub.getBoundingClientRect();
+    const cx = h.left + h.width / 2 - g.left;
+    const cy = h.top + h.height / 2 - g.top;
+    const r = h.width / 2 + 8; // meet the edge of the gold halo
+
+    svg.setAttribute('viewBox', `0 0 ${g.width} ${g.height}`);
+    svg.replaceChildren();
+
+    const addPath = (sx, sy, ex, ey, color) => {
+      const dx = (ex - sx) * 0.55;
+      const path = document.createElementNS(NS, 'path');
+      path.setAttribute('d', `M${sx} ${sy} C${sx + dx} ${sy}, ${ex - dx} ${ey}, ${ex} ${ey}`);
+      path.setAttribute('stroke', color);
+      svg.appendChild(path);
+    };
+
+    // Point on the hub's halo, facing a card at (x, y).
+    const onHub = (x, y) => {
+      const side = x < cx ? -1 : 1;
+      const tilt = Math.max(-MAX_ANGLE, Math.min(MAX_ANGLE, Math.atan2(y - cy, Math.abs(x - cx))));
+      return [cx + side * r * Math.cos(tilt), cy + r * Math.sin(tilt)];
+    };
+
+    grid.querySelectorAll('.conduit-left .conduit-item').forEach((card) => {
+      const c = card.getBoundingClientRect();
+      const sx = c.right - g.left;
+      const sy = c.top + c.height / 2 - g.top;
+      const [ex, ey] = onHub(sx, sy);
+      addPath(sx, sy, ex, ey, TEAL);
+    });
+
+    grid.querySelectorAll('.conduit-right .conduit-item').forEach((card) => {
+      const c = card.getBoundingClientRect();
+      const ex = c.left - g.left;
+      const ey = c.top + c.height / 2 - g.top;
+      const [sx, sy] = onHub(ex, ey);
+      addPath(sx, sy, ex, ey, GOLD);
+    });
+  };
+
+  let frame = 0;
+  const schedule = () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(draw);
+  };
+
+  schedule();
+  window.addEventListener('load', schedule);
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(schedule).observe(grid);
+  } else {
+    window.addEventListener('resize', schedule);
+  }
 }
