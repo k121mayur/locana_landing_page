@@ -196,6 +196,11 @@ textarea {
   padding-bottom: clamp(3rem, 5vw, 4.5rem);
 }
 
+/* Sections that open straight with their heading (no kicker capsule) */
+.section-space.section-top-tight {
+  padding-top: clamp(2.5rem, 4.5vw, 4rem);
+}
+
 /* Backgrounds */
 .bg-canvas {
   background-color: var(--canvas-bg);
