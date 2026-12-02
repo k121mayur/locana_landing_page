@@ -5743,3 +5743,556 @@ h2.section-title {
     width: auto;
   }
 }
+/* ==========================================================================
+   Inner pages: Contact, Pricing, About (scoped to body.page-contact / .page-pricing / .page-about)
+   Matches the homepage system: section-space rhythm, blue accent line in
+   the hero title, white hairline cards, uppercase section titles.
+   ========================================================================== */
+:is(.page-contact, .page-pricing, .page-about) .section-spacing {
+  padding-top: clamp(4rem, 7vw, 6rem);
+  padding-bottom: clamp(4rem, 7vw, 6rem);
+}
+
+:is(.page-contact, .page-pricing, .page-about) .section-spacing-sm {
+  padding-top: clamp(2rem, 4vw, 3rem);
+  padding-bottom: clamp(4rem, 7vw, 6rem);
+}
+
+/* Hero */
+.page-hero.section-spacing {
+  padding-top: clamp(3.5rem, 7vw, 6rem);
+  padding-bottom: clamp(1rem, 2vw, 1.5rem);
+  background:
+    linear-gradient(to bottom, rgba(248, 250, 252, 0) 55%, var(--canvas-bg) 100%),
+    radial-gradient(ellipse 60% 80% at 15% 0%, rgba(219, 234, 254, 0.6) 0%, rgba(248, 250, 252, 0) 70%),
+    radial-gradient(ellipse 45% 70% at 90% 20%, rgba(209, 250, 229, 0.35) 0%, rgba(248, 250, 252, 0) 70%),
+    var(--canvas-bg);
+}
+
+.page-hero-inner {
+  max-width: 1120px;
+  text-align: center;
+}
+
+.page-hero .hero-title {
+  font-size: clamp(2.25rem, 4vw, 3.35rem);
+  margin-bottom: 1.25rem;
+  text-wrap: balance;
+}
+
+.page-hero .editorial-italic {
+  color: var(--blue-600);
+}
+
+.page-hero .hero-subtitle {
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 0;
+}
+
+/* Direct contact + regional hubs */
+.page-contact .contact-desk-wrap {
+  max-width: 1120px;
+}
+
+.page-contact .contact-desk-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.page-contact .contact-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: var(--radius-lg);
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.page-contact .contact-card--light {
+  background: var(--surface-white);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-card);
+}
+
+.page-contact .contact-card--light:hover {
+  border-color: var(--blue-100);
+  box-shadow: var(--shadow-hover);
+}
+
+.page-contact .contact-card--dark {
+  background: linear-gradient(160deg, var(--brand-deep-navy) 0%, var(--slate-900) 70%);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: var(--shadow-floating);
+}
+
+.page-contact .contact-card--light a[href^="mailto"]:not(.btn) {
+  word-break: break-all;
+}
+
+.page-contact .contact-card--light a[href^="mailto"]:not(.btn):hover {
+  color: var(--blue-600) !important;
+}
+
+.page-contact .contact-card .btn svg {
+  transition: transform var(--transition-fast);
+}
+
+.page-contact .contact-card .btn:hover svg {
+  transform: translateX(3px);
+}
+
+.page-contact .contact-card .btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* FAQ */
+.page-contact .contact-faq-wrap {
+  max-width: 880px;
+}
+
+.page-contact .contact-faq-section .section-header {
+  margin-bottom: 3rem;
+}
+
+.page-contact .contact-faq-section .section-title {
+  text-transform: uppercase;
+}
+
+.page-contact .contact-faq-section .section-subtitle {
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.page-contact .faq-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.page-contact .faq-item {
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-subtle);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.page-contact .faq-item:hover {
+  border-color: var(--border-medium);
+  box-shadow: var(--shadow-card);
+}
+
+.page-contact .faq-item.active {
+  border-color: var(--blue-100);
+  box-shadow: var(--shadow-card);
+}
+
+.page-contact .faq-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.25rem 1.5rem;
+  min-height: 44px;
+  cursor: pointer;
+  border-radius: var(--radius-md);
+}
+
+.page-contact .faq-header:focus-visible {
+  outline: 2px solid var(--blue-600);
+  outline-offset: 2px;
+}
+
+.page-contact .faq-header h3 {
+  font-size: clamp(1rem, 1.4vw, 1.0625rem);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--slate-900);
+  word-spacing: normal;
+  transition: color var(--transition-fast);
+}
+
+.page-contact .faq-header:hover h3,
+.page-contact .faq-item.active .faq-header h3 {
+  color: var(--blue-600);
+}
+
+.page-contact .faq-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--slate-500);
+  transition: transform var(--transition-smooth), color var(--transition-fast);
+}
+
+.page-contact .faq-item.active .faq-icon {
+  transform: rotate(180deg);
+  color: var(--blue-600);
+}
+
+.page-contact .faq-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--transition-smooth);
+}
+
+.page-contact .faq-item.active .faq-body {
+  grid-template-rows: 1fr;
+}
+
+.page-contact .faq-body-inner {
+  overflow: hidden;
+  padding: 0 1.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--slate-600);
+  transition: padding var(--transition-smooth);
+}
+
+.page-contact .faq-item.active .faq-body-inner {
+  padding-bottom: 1.35rem;
+}
+
+.page-contact .faq-body-inner strong {
+  color: var(--slate-900);
+}
+
+/* Mobile drawer (contact markup variant) */
+:is(.page-contact, .page-pricing, .page-about) .mobile-drawer-inner {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+:is(.page-contact, .page-pricing, .page-about) .mobile-nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+:is(.page-contact, .page-pricing, .page-about) .mobile-nav-list a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--slate-800);
+  border-bottom: 1px solid var(--border-light);
+}
+
+:is(.page-contact, .page-pricing, .page-about) .mobile-nav-list a:hover {
+  color: var(--blue-600);
+}
+
+:is(.page-contact, .page-pricing, .page-about) .mobile-nav-actions {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+/* Pricing: engagement model cards */
+.page-pricing .models-section .section-header {
+  max-width: 760px;
+  margin-bottom: 3rem;
+}
+
+.page-pricing .models-section .section-title {
+  text-transform: uppercase;
+}
+
+.page-pricing .model-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.page-pricing .model-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.75rem, 2.5vw, 2.25rem);
+  box-shadow: var(--shadow-subtle);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.page-pricing .model-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--blue-100);
+  box-shadow: var(--shadow-hover);
+}
+
+.page-pricing .model-card--featured {
+  border: 2px solid var(--blue-600);
+  box-shadow: var(--shadow-card);
+}
+
+.page-pricing .model-card--featured:hover {
+  border-color: var(--blue-600);
+}
+
+.page-pricing .model-card h3 {
+  font-size: 1.35rem;
+  color: var(--slate-900);
+  margin-bottom: 0.75rem;
+}
+
+.page-pricing .model-card p {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--slate-600);
+  margin-bottom: 1.75rem;
+}
+
+.page-pricing .model-card .btn {
+  margin-top: auto;
+}
+
+.page-pricing .model-card .btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+@media (max-width: 960px) {
+  .page-pricing .model-grid {
+    grid-template-columns: 1fr;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+}
+
+/* About: vision/mission, ethics split, zone cards */
+.page-about .section-title {
+  text-transform: uppercase;
+}
+
+.page-about .about-vm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.page-about .about-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  box-shadow: var(--shadow-card);
+}
+
+.page-about .about-card h3 {
+  font-size: 1.5rem;
+  line-height: 1.25;
+  color: var(--slate-900);
+  margin-bottom: 1rem;
+}
+
+.page-about .about-card p {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--slate-600);
+}
+
+.page-about .about-mission-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--slate-600);
+}
+
+.page-about .about-mission-list li {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.page-about .about-mission-list strong {
+  color: var(--slate-900);
+}
+
+.page-about .about-dash {
+  color: var(--blue-600);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.page-about .about-ethics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.page-about .about-ethics-grid .section-title {
+  text-wrap: balance;
+}
+
+.page-about .about-ethics-grid .section-subtitle {
+  margin-bottom: 2rem;
+}
+
+.page-about .about-principles {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.page-about .about-principle {
+  border-left: 3px solid var(--blue-600);
+  padding-left: 1.25rem;
+}
+
+.page-about .about-principle h3 {
+  font-size: 1.0625rem;
+  color: var(--slate-900);
+  margin-bottom: 0.3rem;
+  word-spacing: normal;
+}
+
+.page-about .about-principle p {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--slate-600);
+}
+
+.page-about .about-ethics-media {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-card);
+  aspect-ratio: 4 / 3;
+}
+
+.page-about .about-ethics-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.page-about .about-ethics-media:hover img {
+  transform: scale(1.03);
+}
+
+.page-about .about-zones-section .section-header {
+  max-width: 760px;
+  margin-bottom: 3rem;
+}
+
+.page-about .about-zone-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.page-about .about-zone-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 1.75rem 1.5rem;
+  box-shadow: var(--shadow-subtle);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.page-about .about-zone-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--blue-100);
+  box-shadow: var(--shadow-card);
+}
+
+.page-about .about-zone-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue-600);
+  margin-bottom: 0.6rem;
+}
+
+.page-about .about-zone-card h3 {
+  font-size: 1.125rem;
+  color: var(--slate-900);
+  margin-bottom: 0.5rem;
+}
+
+.page-about .about-zone-card p {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--slate-600);
+}
+
+@media (max-width: 1024px) {
+  .page-about .about-zone-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .page-about .about-vm-grid,
+  .page-about .about-ethics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .page-about .about-zone-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-about .about-zone-card,
+  .page-about .about-ethics-media img,
+  .page-pricing .model-card,
+  .page-contact .faq-body,
+  .page-contact .faq-body-inner,
+  .page-contact .faq-icon,
+  .page-contact .contact-card {
+    transition: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .page-contact .contact-desk-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  :is(.page-contact, .page-pricing, .page-about) .container {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .page-hero .hero-title br {
+    display: none;
+  }
+
+  .page-hero .editorial-italic {
+    display: block;
+    margin-top: 0.25rem;
+  }
+
+  .page-contact .faq-header {
+    padding: 1.1rem 1.15rem;
+  }
+
+  .page-contact .faq-body-inner {
+    padding: 0 1.15rem;
+  }
+}

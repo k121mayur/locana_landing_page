@@ -139,8 +139,14 @@ function initCounterUp() {
    ========================================================================== */
 function initFaqAccordion() {
   const faqHeaders = document.querySelectorAll('.faq-header');
+  const setOpen = (item, open) => {
+    item.classList.toggle('active', open);
+    const h = item.querySelector('.faq-header');
+    if (h) h.setAttribute('aria-expanded', String(open));
+  };
+
   faqHeaders.forEach(header => {
-    header.addEventListener('click', () => {
+    const toggle = () => {
       const item = header.closest('.faq-item');
       const isActive = item.classList.contains('active');
 
@@ -148,11 +154,19 @@ function initFaqAccordion() {
       const parentAccordion = item.closest('.faq-accordion');
       if (parentAccordion) {
         parentAccordion.querySelectorAll('.faq-item').forEach(other => {
-          if (other !== item) other.classList.remove('active');
+          if (other !== item) setOpen(other, false);
         });
       }
 
-      item.classList.toggle('active', !isActive);
+      setOpen(item, !isActive);
+    };
+
+    header.addEventListener('click', toggle);
+    header.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggle();
+      }
     });
   });
 }

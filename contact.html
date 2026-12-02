@@ -25,13 +25,13 @@
   <!-- Stylesheet -->
   <link rel="stylesheet" href="styles/main.css">
 </head>
-<body>
+<body class="page-contact">
 
   <!-- ========================================================================
        Top Navigation
        ======================================================================== -->
   <header class="header-nav">
-    <div class="container">
+    <div class="container container-wide">
       <div class="nav-wrapper">
         <a href="index.html" class="brand-logo-link" aria-label="Locana Homepage">
           <img src="assets/images/locana-connect-logo.png" alt="Locana Connect Logo" class="brand-logo-img">
@@ -85,17 +85,13 @@
   <!-- ========================================================================
        Contact Header
        ======================================================================== -->
-  <section class="section-spacing bg-canvas" style="padding-bottom: 2.5rem;">
-    <div class="container container-narrow" style="text-align: center;">
-      <div class="kicker" style="justify-content: center;">
-        <span class="pulse-dot"></span>
-        <span>Central Coordination Cell</span>
-      </div>
-      <h1 class="hero-title" style="margin-bottom: 1.25rem;">
+  <section class="section-spacing bg-canvas page-hero">
+    <div class="container page-hero-inner">
+      <h1 class="hero-title">
         Get in touch with Locana.<br>
         <span class="editorial-italic">Fast dispatch across 700+ districts.</span>
       </h1>
-      <p class="hero-subtitle" style="margin-left: auto; margin-right: auto;">
+      <p class="hero-subtitle">
         Whether you are an institution commissioning multi-state field intelligence or a researcher joining our professional tiers, we respond within 48 hours.
       </p>
     </div>
@@ -104,14 +100,13 @@
   <!-- ========================================================================
        Direct Contact & Regional Hubs
        ======================================================================== -->
-  <section class="section-spacing-sm bg-canvas">
-    <div class="container container-narrow">
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; align-items: stretch;" class="reveal">
+  <section class="section-spacing-sm bg-canvas contact-desk-section">
+    <div class="container contact-desk-wrap">
+      <div class="contact-desk-grid reveal">
         
         <!-- Institutional Scoping Desk -->
-        <div style="background: var(--surface-white); border: 1px solid var(--border-hairline); border-radius: var(--radius-xl); padding: clamp(1.75rem, 3vw, 2.5rem); box-shadow: var(--shadow-card); display: flex; flex-direction: column; justify-content: space-between;">
+        <div class="contact-card contact-card--light">
           <div>
-            <div class="kicker">Direct Contact</div>
             <h3 style="font-size: 1.35rem; color: var(--ink-900); margin-bottom: 1rem;">Institutional Scoping Desk</h3>
             <p style="color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.6; margin-bottom: 2rem;">
               Connect directly with our central deployment leadership to commission multi-state field studies, request baseline/endline scoping, or discuss custom field intelligence deployments.
@@ -149,10 +144,9 @@
         </div>
 
         <!-- Regional Hubs -->
-        <div style="background: var(--ink-900); color: #FFFFFF; border-radius: var(--radius-xl); padding: clamp(1.75rem, 3vw, 2.5rem); display: flex; flex-direction: column; justify-content: space-between;">
+        <div class="contact-card contact-card--dark">
           <div>
-            <div class="kicker kicker-white" style="margin-bottom: 0.5rem;">Regional Hubs</div>
-            <h4 style="font-size: 1.35rem; color: #FFFFFF; margin-bottom: 1rem;">National Coordination Cells</h4>
+            <h3 style="font-size: 1.35rem; color: #FFFFFF; margin-bottom: 1rem;">National Coordination Cells</h3>
             <p style="color: rgba(244,250,247,0.7); font-size: 0.875rem; line-height: 1.5; margin-bottom: 1.75rem;">
               Decentralized operational commands coordinating verified field networks across 700+ districts:
             </p>
@@ -185,14 +179,11 @@
   <!-- ========================================================================
        Interactive FAQ Accordion Section
        ======================================================================== -->
-  <section id="faqs" class="section-spacing bg-white">
-    <div class="container container-narrow">
-      <div style="text-align: center; margin-bottom: 3.5rem;" class="reveal">
-        <div class="kicker" style="justify-content: center;">
-          <span>Knowledgebase & FAQs</span>
-        </div>
+  <section id="faqs" class="section-spacing bg-white contact-faq-section">
+    <div class="container contact-faq-wrap">
+      <div class="section-header center reveal">
         <h2 class="section-title">Frequently Asked Questions</h2>
-        <p class="section-subtitle" style="margin: 0 auto;">
+        <p class="section-subtitle">
           Everything you need to know about commissioning field studies, ethical protocols, and network membership.
         </p>
       </div>
@@ -201,57 +192,57 @@
         
         <!-- FAQ 1 -->
         <div class="faq-item active">
-          <div class="faq-header">
-            <h4>How quickly can Locana deploy a certified field fleet?</h4>
-            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          <div class="faq-header" role="button" tabindex="0" aria-expanded="true">
+            <h3>How quickly can Locana deploy a certified field fleet?</h3>
+            <svg class="faq-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </div>
-          <div class="faq-body">
+          <div class="faq-body"><div class="faq-body-inner">
             Because our network of certified field professionals is permanently mapped across 700+ districts in 28 states, we do not hire from scratch per project. Standard deployment readiness is <strong>48 hours</strong> following protocol freeze and questionnaire digitization.
-          </div>
+          </div></div>
         </div>
 
         <!-- FAQ 2 -->
         <div class="faq-item">
-          <div class="faq-header">
-            <h4>How are field professionals compensated on Locana assignments?</h4>
-            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          <div class="faq-header" role="button" tabindex="0" aria-expanded="false">
+            <h3>How are field professionals compensated on Locana assignments?</h3>
+            <svg class="faq-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </div>
-          <div class="faq-body">
+          <div class="faq-body"><div class="faq-body-inner">
             Field professionals receive transparent day-rates based on role complexity and verified district assignments, with guaranteed prompt disbursement directly to their bank accounts following quality-audited completion.
-          </div>
+          </div></div>
         </div>
 
         <!-- FAQ 3 -->
         <div class="faq-item">
-          <div class="faq-header">
-            <h4>What quality audits are built into every institutional study?</h4>
-            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          <div class="faq-header" role="button" tabindex="0" aria-expanded="false">
+            <h3>What quality audits are built into every institutional study?</h3>
+            <svg class="faq-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </div>
-          <div class="faq-body">
+          <div class="faq-body"><div class="faq-body-inner">
             Every engagement includes: (1) Real-time GPS polygon and timestamp telemetry, (2) Audio consent snippet validation, (3) Minimum 10% independent supervisor back-checks, and (4) AI-powered anomaly detection on response velocity and clustering.
-          </div>
+          </div></div>
         </div>
 
         <!-- FAQ 4 -->
         <div class="faq-item">
-          <div class="faq-header">
-            <h4>What languages and dialects are covered for Vernacular AI?</h4>
-            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          <div class="faq-header" role="button" tabindex="0" aria-expanded="false">
+            <h3>What languages and dialects are covered for Vernacular AI?</h3>
+            <svg class="faq-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </div>
-          <div class="faq-body">
+          <div class="faq-body"><div class="faq-body-inner">
             We support all 22 Eighth Schedule Indian languages (Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Urdu, Kannada, Odia, Malayalam, Punjabi, Assamese, Maithili, Santali, Kashmiri, Nepali, Konkani, Dogri, Sindhi, Bodo, Sanskrit, Manipuri) plus over 150 regional spoken dialects.
-          </div>
+          </div></div>
         </div>
 
         <!-- FAQ 5 -->
         <div class="faq-item">
-          <div class="faq-header">
-            <h4>How do you protect respondent data privacy and FPIC consent?</h4>
-            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          <div class="faq-header" role="button" tabindex="0" aria-expanded="false">
+            <h3>How do you protect respondent data privacy and FPIC consent?</h3>
+            <svg class="faq-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </div>
-          <div class="faq-body">
+          <div class="faq-body"><div class="faq-body-inner">
             We adhere strictly to Free, Prior, and Informed Consent (FPIC) protocols delivered in the respondent's primary dialect. All PII data is segregated, encrypted, and processed in accordance with India's Digital Personal Data Protection (DPDP) standards.
-          </div>
+          </div></div>
         </div>
 
       </div>
