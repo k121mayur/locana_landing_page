@@ -6418,3 +6418,79 @@ h2.section-title {
     font-size: 0.875rem !important;
   }
 }
+
+/* Hero "Pan-India Local Network": no card, a black fade along the bottom
+   of the image with plain text on it (all screen sizes) */
+.hero-badge-overlay {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 5rem 1.75rem 1.5rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.6) 45%, rgba(0, 0, 0, 0) 100%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: none;
+  border-radius: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+/* "Verified Network" as plain label text, no capsule */
+.hero-badge-overlay .badge {
+  order: -1;
+  background: none;
+  border: none;
+  padding: 0;
+  border-radius: 0;
+  color: #6EE7B7;
+  white-space: nowrap;
+  /* line up with the title, which sits after the 8px dot + gap */
+  margin-left: calc(8px + 0.6rem);
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+}
+
+.hero-badge-overlay > div {
+  min-width: 0;
+  gap: 0.6rem !important;
+}
+
+.hero-badge-overlay .pulse-dot {
+  flex-shrink: 0;
+}
+
+.hero-badge-overlay strong {
+  font-size: 1.125rem !important;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
+}
+
+.hero-badge-overlay > div span:not(.pulse-dot) {
+  display: block;
+  font-size: 0.8125rem !important;
+  line-height: 1.35;
+  margin-top: 0.2rem;
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+@media (max-width: 520px) {
+  .hero-badge-overlay {
+    padding: 4rem 1.1rem 1rem;
+  }
+
+  .hero-badge-overlay .badge {
+    font-size: 0.625rem;
+  }
+
+  .hero-badge-overlay strong {
+    font-size: 1rem !important;
+  }
+
+  .hero-badge-overlay > div span:not(.pulse-dot) {
+    font-size: 0.75rem !important;
+  }
+}
