@@ -354,8 +354,8 @@ function initPlatformFilamentFlower() {
 
   function measure() {
     const r = wrap.getBoundingClientRect();
-    W = Math.max(r.width, 340);
-    H = Math.max(r.height, 460);
+    W = Math.max(r.width, 260);
+    H = Math.max(r.height, 260);
     DPR = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(W * DPR);
     canvas.height = Math.round(H * DPR);
@@ -364,7 +364,8 @@ function initPlatformFilamentFlower() {
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     cx = W * 0.5;
     cy = H * 0.5;
-    R = Math.min(W, H) * 0.35;
+    // Narrow screens: tighter orbit so side node pills stay inside the viewport
+    R = W < 640 ? W * 0.34 : Math.min(W, H) * 0.35;
 
     if (trackEl) {
       trackEl.style.width = `${R * 2}px`;

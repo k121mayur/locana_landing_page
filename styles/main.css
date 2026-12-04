@@ -6324,3 +6324,97 @@ h2.section-title {
     padding: 0 1.15rem;
   }
 }
+
+/* ==========================================================================
+   Services: vertical split rows (text + visual)
+   ========================================================================== */
+.vertical-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.vertical-split > * {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .vertical-split {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  /* Keep text first, visual second on every row when stacked */
+  .vertical-split > * {
+    order: 0 !important;
+  }
+
+  .vertical-split h2 {
+    font-size: 1.6rem !important;
+  }
+
+  .vertical-split img {
+    width: 100%;
+    max-height: 360px;
+    object-fit: cover;
+  }
+}
+
+/* Services page section rhythm */
+.page-services .section-spacing {
+  padding-top: clamp(3.5rem, 7vw, 6rem);
+  padding-bottom: clamp(3.5rem, 7vw, 6rem);
+}
+
+.page-services .section-spacing-sm {
+  padding-top: clamp(3rem, 6vw, 5rem);
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+/* Platform orbit: size the stage from its width on phones (no fixed 540px floor) */
+@media (max-width: 640px) {
+  .platform-flower-container {
+    /* orbit diameter is ~0.68 x width; leave room for the node pills above/below */
+    height: calc(68vw + 40px);
+    min-height: 0;
+    max-height: 480px;
+  }
+}
+
+@media (max-width: 380px) {
+  .node-orbit-center {
+    width: 82px;
+    height: 82px;
+  }
+
+  .center-core-logo {
+    width: 64px;
+  }
+
+  .node-anchor-name {
+    font-size: 0.6875rem;
+  }
+}
+
+/* Footer on phones: link columns side by side, brand + contact full width */
+@media (max-width: 768px) {
+  .footer-top-grid,
+  .footer-top-grid--compact {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1.5rem;
+    row-gap: 2.25rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .footer-top-grid > .footer-brand,
+  .footer-top-grid > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  /* Comfortable tap targets for the contact desk buttons */
+  .site-footer .footer-top-grid .btn-sm {
+    min-height: 44px;
+    font-size: 0.875rem !important;
+  }
+}
