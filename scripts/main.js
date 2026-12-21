@@ -1133,16 +1133,26 @@ function initSmoothScroll() {
       place();
     }
     last = now;
-    requestAnimationFrame(tick);
+    raf = visible ? requestAnimationFrame(tick) : 0;
+  };
+
+  let raf = 0;
+  const start = () => {
+    if (raf) return;
+    last = null;
+    raf = requestAnimationFrame(tick);
   };
 
   node.addEventListener('mouseenter', () => { hovered = true; });
   node.addEventListener('mouseleave', () => { hovered = false; });
 
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(node);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) start();
+    }).observe(node);
   }
 
   place();
-  requestAnimationFrame(tick);
+  start();
 })();

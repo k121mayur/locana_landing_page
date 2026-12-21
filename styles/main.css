@@ -3,8 +3,6 @@
    High-End Modern Design System (Athena Infonomics x Google Antigravity)
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
-
 :root {
   /* Official Client Launch Palette (Final Content & Design Guide) */
   --brand-deep-navy: #0B2B6B;
@@ -2212,7 +2210,7 @@ h2.section-title {
       rgba(255, 255, 255, 0.35) 85%, 
       rgba(255, 255, 255, 0.65) 100%
     ),
-    url('../assets/images/local_node_bg.png');
+    url('../assets/images/local_node_bg.webp');
   background-size: cover;
   background-position: center bottom;
   background-repeat: no-repeat;
@@ -4044,7 +4042,7 @@ h2.section-title {
 #our-impact,
 .impact-section {
   position: relative;
-  background-image: url('../assets/images/impact_bg.png');
+  background-image: url('../assets/images/impact_bg.webp');
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
