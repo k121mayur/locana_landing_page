@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Services & Verticals — Locana | Hyperlocal Field Intelligence</title>
-  <meta name="description" content="Explore Locana's 6 field intelligence service verticals: Decision Intelligence, Vernacular AI Data, Geospatial Verification, Credit Scoring, Digital Inclusion, and Skilling.">
+  <title>Services & Verticals | Locana | Hyperlocal Field Intelligence</title>
+  <meta name="description" content="Explore Locana's field intelligence service verticals: Decision Intelligence, Vernacular AI Data, Geospatial Verification, Credit Scoring, Digital Inclusion, and Skilling.">
   <meta name="keywords" content="Vernacular AI data collection India, PMFBY crop cutting, geospatial ground truthing, baseline midline endline evaluation, SHG FPO grading">
   
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://locana.network/services.html">
-  <meta property="og:title" content="Locana Services — Ground Truth Intelligence Verticals">
-  <meta property="og:description" content="Six ways we put ground truth to work across India with verified local presence and rigorous protocols.">
+  <meta property="og:title" content="Locana Services: Ground Truth Intelligence Verticals">
+  <meta property="og:description" content="How we put ground truth to work across India with verified local presence and rigorous protocols.">
   <meta property="og:image" content="assets/images/geospatial_agri_survey.jpg">
 
   <!-- Favicon -->
@@ -20,7 +20,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="styles/main.css">
@@ -49,7 +49,7 @@
         <div class="nav-actions">
           <a href="pricing.html" class="btn btn-secondary btn-sm">Join Locana</a>
           <a href="contact.html" class="btn btn-primary btn-sm">Deploy Locana</a>
-          <button class="mobile-menu-toggle" aria-label="Toggle Navigation Menu">
+          <button type="button" class="mobile-menu-toggle" aria-label="Navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="4" y1="12" x2="20" y2="12"></line>
               <line x1="4" y1="6" x2="20" y2="6"></line>
@@ -62,11 +62,11 @@
   </header>
 
   <!-- Mobile Drawer Menu -->
-  <div class="mobile-drawer" role="dialog" aria-label="Mobile Navigation">
+  <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-label="Mobile Navigation">
     <div class="mobile-drawer-inner">
       <div style="margin-bottom: 1.25rem; padding-bottom: 0.85rem; border-bottom: 1px solid rgba(226, 232, 240, 0.7);">
         <a href="index.html" class="brand-logo-link" aria-label="Locana Homepage">
-          <img loading="lazy" decoding="async" src="assets/images/locana-logo.svg" alt="Locana Logo" class="brand-logo-img">
+          <img loading="lazy" decoding="async" width="400" height="247" src="assets/images/locana-connect-logo.webp" alt="Locana Connect Logo" class="brand-logo-img">
         </a>
       </div>
       <ul class="mobile-nav-list">
@@ -82,17 +82,14 @@
     </div>
   </div>
 
+  <main>
   <!-- ========================================================================
        Services Hero
        ======================================================================== -->
   <section class="section-spacing bg-canvas" style="padding-bottom: 2.5rem;">
     <div class="container container-narrow" style="text-align: center;">
-      <div class="kicker" style="justify-content: center;">
-        <span class="pulse-dot"></span>
-        <span>Domain-Specific Field Intelligence</span>
-      </div>
       <h1 class="hero-title" style="margin-bottom: 1.25rem;">
-        Six rigorous verticals.<br>
+        Rigorous verticals.<br>
         <span class="editorial-italic">Engineered for institutional defense.</span>
       </h1>
       <p class="hero-subtitle" style="margin-left: auto; margin-right: auto;">
@@ -108,7 +105,7 @@
     <div class="container">
       <div class="vertical-split reveal">
         <div>
-          <span class="badge badge-emerald" style="margin-bottom: 0.75rem;">Vertical 01 · Policy & Development</span>
+          <p class="service-sector">Policy and development</p>
           <h2 style="font-size: 2rem; color: var(--ink-900); margin-bottom: 1rem;">Decision Intelligence & Impact Analytics</h2>
           <p style="color: var(--text-secondary); font-size: 1rem; line-height: 1.6; margin-bottom: 1.25rem;">
             Donor-ready primary data collection and rigorous evaluation frameworks built to withstand multilateral and government scrutiny.
@@ -133,7 +130,7 @@
         </div>
 
         <div style="border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-card); border: 1px solid var(--border-hairline);">
-          <img loading="lazy" decoding="async" src="assets/images/hero_field_network.webp" alt="Impact analytics field research">
+          <img fetchpriority="high" width="1376" height="768" src="assets/images/hero_field_network.webp" alt="Impact analytics field research">
         </div>
       </div>
     </div>
@@ -146,7 +143,7 @@
     <div class="container">
       <div class="vertical-split reveal">
         <div style="order: 2;">
-          <span class="badge badge-amber" style="margin-bottom: 0.75rem;">Vertical 02 · Indic AI Foundation Models</span>
+          <p class="service-sector">Indic AI foundation models</p>
           <h2 style="font-size: 2rem; color: var(--ink-900); margin-bottom: 1rem;">Vernacular AI Data Engineering</h2>
           <p style="color: var(--text-secondary); font-size: 1rem; line-height: 1.6; margin-bottom: 1.25rem;">
             Ethical collection and expert annotation of multi-modal datasets across 22+ languages and 150+ regional dialects.
@@ -154,15 +151,15 @@
 
           <ul class="feature-checklist" style="margin-bottom: 1.5rem;">
             <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--amber-600)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--emerald-600)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
               <span>Acoustic Audio Capture & Speech Phonetics</span>
             </li>
             <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--amber-600)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--emerald-600)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
               <span>OCR, Transliteration & Computer Vision Ground Data</span>
             </li>
             <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--amber-600)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--emerald-600)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
               <span>100% Native-Dialect FPIC Consent & DPDP Alignment</span>
             </li>
           </ul>
@@ -171,7 +168,7 @@
         </div>
 
         <div style="border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-card); border: 1px solid var(--border-hairline); order: 1;">
-          <img loading="lazy" decoding="async" src="assets/images/vernacular_ai_voice.webp" alt="Vernacular AI voice data collection in Indian village">
+          <img loading="lazy" decoding="async" width="1200" height="670" src="assets/images/vernacular_ai_voice.webp" alt="Vernacular AI voice data collection in Indian village">
         </div>
       </div>
     </div>
@@ -184,7 +181,7 @@
     <div class="container">
       <div class="vertical-split reveal">
         <div>
-          <span class="badge badge-emerald" style="margin-bottom: 0.75rem;">Vertical 03 · Climate & Remote Sensing</span>
+          <p class="service-sector">Climate and remote sensing</p>
           <h2 style="font-size: 2rem; color: var(--ink-900); margin-bottom: 1rem;">Geospatial & Environmental Verification</h2>
           <p style="color: var(--text-secondary); font-size: 1rem; line-height: 1.6; margin-bottom: 1.25rem;">
             Physical on-ground verification of satellite and drone telemetry for precision agriculture and carbon projects.
@@ -209,7 +206,7 @@
         </div>
 
         <div style="border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-card); border: 1px solid var(--border-hairline);">
-          <img loading="lazy" decoding="async" src="assets/images/geospatial_agri_survey.webp" alt="Geospatial agriculture field surveyor measuring plot">
+          <img loading="lazy" decoding="async" width="1200" height="670" src="assets/images/geospatial_agri_survey.webp" alt="Geospatial agriculture field surveyor measuring plot">
         </div>
       </div>
     </div>
@@ -222,7 +219,7 @@
     <div class="container">
       <div class="vertical-split reveal">
         <div style="order: 2;">
-          <span class="badge badge-emerald" style="margin-bottom: 0.75rem;">Vertical 04 · Agri-Fintech & Insurance</span>
+          <p class="service-sector">Agri-fintech and insurance</p>
           <h2 style="font-size: 2rem; color: var(--ink-900); margin-bottom: 1rem;">Credit & Risk Scoring Intelligence</h2>
           <p style="color: var(--text-secondary); font-size: 1rem; line-height: 1.6; margin-bottom: 1.25rem;">
             PMFBY-aligned yield assessments and structured SHG/FPO financial grading feeding underwriting-grade risk models.
@@ -247,26 +244,13 @@
         </div>
 
         <div style="background: #FFFFFF; border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 2.25rem; order: 1; box-shadow: var(--shadow-card);">
-          <div class="kicker">Underwriting Pipeline</div>
           <h3 style="font-size: 1.25rem; margin-bottom: 1rem;">SHG & FPO Credit Flow</h3>
-          <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.85rem; font-size: 0.875rem; color: var(--slate-700);">
-            <li style="display: flex; gap: 0.75rem;">
-              <span class="badge badge-emerald">01</span>
-              <span>On-site register audit & attendance verification</span>
-            </li>
-            <li style="display: flex; gap: 0.75rem;">
-              <span class="badge badge-emerald">02</span>
-              <span>Inter-loaning repayment & bank linkage check</span>
-            </li>
-            <li style="display: flex; gap: 0.75rem;">
-              <span class="badge badge-emerald">03</span>
-              <span>Geo-tagged photographic asset verification</span>
-            </li>
-            <li style="display: flex; gap: 0.75rem;">
-              <span class="badge badge-emerald">04</span>
-              <span>Credit readiness score generated to client API</span>
-            </li>
-          </ul>
+          <ol class="credit-steps">
+            <li>On-site register audit & attendance verification</li>
+            <li>Inter-loaning repayment & bank linkage check</li>
+            <li>Geo-tagged photographic asset verification</li>
+            <li>Credit readiness score generated to client API</li>
+          </ol>
         </div>
       </div>
     </div>
@@ -279,7 +263,7 @@
     <div class="container">
       <div class="vertical-split reveal">
         <div>
-          <span class="badge badge-amber" style="margin-bottom: 0.75rem;">Vertical 05 & 06 · Inclusion & Skilling</span>
+          <p class="service-sector">Inclusion and skilling</p>
           <h2 style="font-size: 2rem; color: var(--ink-900); margin-bottom: 1rem;">Digital Inclusion & Skilling Systems</h2>
           <p style="color: var(--text-secondary); font-size: 1rem; line-height: 1.6; margin-bottom: 1.25rem;">
             Community-paced DPI onboarding paired with continuous vernacular skilling for frontline workers and rural youth.
@@ -287,15 +271,15 @@
 
           <ul class="feature-checklist" style="margin-bottom: 1.5rem;">
             <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--amber-600)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--emerald-600)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
               <span>Digital Public Infrastructure (DPI) User Onboarding</span>
             </li>
             <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--amber-600)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--emerald-600)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
               <span>Frontline Worker Capacity Building (ASHA/Anganwadi)</span>
             </li>
             <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--amber-600)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--emerald-600)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
               <span>Rural Youth Certified Data Enumerator Academy</span>
             </li>
           </ul>
@@ -304,11 +288,12 @@
         </div>
 
         <div style="border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-card); border: 1px solid var(--border-hairline);">
-          <img loading="lazy" decoding="async" src="assets/images/frontline_skilling_workshop.webp" alt="Locana frontline community digital skilling workshop">
+          <img loading="lazy" decoding="async" width="1200" height="670" src="assets/images/frontline_skilling_workshop.webp" alt="Locana frontline community digital skilling workshop">
         </div>
       </div>
     </div>
   </section>
+  </main>
 
   <!-- ========================================================================
        Global Footer
@@ -320,7 +305,7 @@
         <!-- Brand Column -->
         <div class="footer-brand">
           <div class="footer-logo-badge">
-            <img loading="lazy" decoding="async" src="assets/images/locana-connect-logo.webp" alt="Locana Connect Logo" class="footer-logo-img">
+            <img loading="lazy" decoding="async" src="assets/images/locana-connect-logo.webp" alt="Locana Connect Logo" width="1024" height="631" class="footer-logo-img">
           </div>
           <p>
             India's last-mile platform of local people and technology.
@@ -343,7 +328,7 @@
 
         <!-- 2. Services -->
         <div>
-          <h4 class="footer-heading">Services</h4>
+          <h3 class="footer-heading">Services</h3>
           <ul class="footer-links">
             <li><a href="services.html">Intelligence</a></li>
             <li><a href="services.html">Implementation</a></li>
@@ -354,7 +339,7 @@
 
         <!-- 3. Network -->
         <div>
-          <h4 class="footer-heading">Network</h4>
+          <h3 class="footer-heading">Network</h3>
           <ul class="footer-links">
             <li><a href="index.html#who-we-connect">Who We Connect</a></li>
             <li><a href="index.html#who-we-connect">Who We Reach</a></li>
@@ -364,21 +349,20 @@
 
         <!-- 5. About -->
         <div>
-          <h4 class="footer-heading">About</h4>
+          <h3 class="footer-heading">About</h3>
           <ul class="footer-links">
             <li><a href="about.html">About Locana</a></li>
             <li><a href="about.html#ethics">Ethical Charter</a></li>
-            <li><a href="about.html#privacy">Data & Privacy</a></li>
           </ul>
         </div>
 
         <!-- 6. Contact & Desk -->
         <div>
-          <h4 class="footer-heading">Contact Desk</h4>
+          <h3 class="footer-heading">Contact Desk</h3>
           <p style="font-size: 0.8125rem; color: rgba(248,250,252,0.7); line-height: 1.5; margin-bottom: 0.75rem;">
             Central Coordination / Deployment Desk
           </p>
-          <a href="mailto:contact@locana.network" style="color: var(--blue-400); font-family: var(--font-mono); font-size: 0.8125rem; display: block; margin-bottom: 0.75rem;">
+          <a href="mailto:contact@locana.network" style="color: var(--blue-400); font-size: 0.875rem; display: block; margin-bottom: 0.75rem;">
             contact@locana.network
           </a>
           <div style="display: flex; flex-direction: column; gap: 0.5rem;">

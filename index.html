@@ -4,16 +4,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Locana — Your Trusted Local Partner | India's Last-Mile Platform</title>
+  <title>Locana: Your Trusted Local Partner | India's Last-Mile Platform</title>
   <meta name="description"
-    content="Locana connects institutions, businesses and communities through trusted local partners, technology and last-mile capabilities across India — from ground truth and research to implementation, access, logistics and local services.">
+    content="Locana connects institutions, businesses and communities through trusted local partners, technology and last-mile capabilities across India, from ground truth and research to implementation, access, logistics and local services.">
   <meta name="keywords"
     content="last-mile platform India, field research network India, ground truthing, rural field network, local implementation, community engagement, field verification, last-mile services">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://locana.network/">
-  <meta property="og:title" content="Locana — Your Trusted Local Partner | India's Last-Mile Platform">
+  <meta property="og:title" content="Locana: Your Trusted Local Partner | India's Last-Mile Platform">
   <meta property="og:description"
     content="Locana connects institutions, businesses and communities through trusted local partners, technology and last-mile capabilities across India.">
   <meta property="og:image" content="assets/images/hero_field_network.jpg">
@@ -24,13 +24,13 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="styles/main.css">
 </head>
 
-<body>
+<body class="page-home">
 
   <!-- ========================================================================
        1. Top Floating Navigation Header
@@ -55,7 +55,7 @@
         <div class="nav-actions">
           <a href="pricing.html" class="btn btn-secondary btn-sm">Join Locana</a>
           <a href="contact.html" class="btn btn-primary btn-sm">Deploy Locana</a>
-          <button class="mobile-menu-toggle" aria-label="Toggle Navigation Menu">
+          <button type="button" class="mobile-menu-toggle" aria-label="Navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round">
               <line x1="4" y1="12" x2="20" y2="12"></line>
@@ -69,10 +69,10 @@
   </header>
 
   <!-- Mobile Drawer Menu -->
-  <div class="mobile-drawer">
+  <div class="mobile-drawer" id="mobile-drawer">
     <div style="margin-bottom: 1.25rem; padding-bottom: 0.85rem; border-bottom: 1px solid rgba(226, 232, 240, 0.7);">
       <a href="index.html" class="brand-logo-link" aria-label="Locana Homepage">
-        <img loading="lazy" decoding="async" src="assets/images/locana-logo.svg" alt="Locana Logo" class="brand-logo-img">
+        <img loading="lazy" decoding="async" width="400" height="247" src="assets/images/locana-connect-logo.webp" alt="Locana Connect Logo" class="brand-logo-img">
       </a>
     </div>
     <a href="#platform-wheel" class="nav-link">Platform</a>
@@ -85,9 +85,9 @@
     </div>
   </div>
 
+  <main>
   <!-- ========================================================================
        2. Section 01 — Hero
-       LOCANA PLATFORM
        Your Trusted Local Partner.
        From every village to every opportunity...
        [Deploy Locana]  [Join Locana]
@@ -96,10 +96,6 @@
     <div class="container container-wide">
       <div class="hero-grid">
         <div class="hero-content">
-          <div class="hero-brand-tag">
-            <span>LOCANA PLATFORM</span>
-          </div>
-
           <h1 class="hero-title">
             Your Trusted <br>
             <span class="text-gradient">Local Partner.</span>
@@ -119,14 +115,10 @@
           <img fetchpriority="high" width="1376" height="768" src="assets/images/hero_field_network.webp"
             alt="Certified Locana field researchers conducting verified surveys with community dignity in Indian villages">
           <div class="hero-badge-overlay">
-            <div style="display: flex; align-items: center; gap: 0.75rem;">
-              <span class="pulse-dot"></span>
-              <div>
-                <strong style="font-size: 0.875rem; display: block; line-height: 1.2;">Pan-India Local Network</strong>
-                <span style="font-size: 0.75rem; color: rgba(255,255,255,0.75);">27+ States · 780+ Districts reached</span>
-              </div>
+            <div>
+              <strong style="font-size: 0.875rem; display: block; line-height: 1.2;">Pan-India Local Network</strong>
+              <span style="font-size: 0.75rem; color: rgba(255,255,255,0.75);">27+ States · 780+ Districts reached</span>
             </div>
-            <span class="badge badge-emerald">Verified Network</span>
           </div>
         </div>
       </div>
@@ -228,7 +220,7 @@
 
       <header class="gap-header reveal">
         <!-- <span class="gap-eyebrow">02</span> -->
-        <h2 class="section-title gap-title">THE GAP &amp; OUR APPROACH</h2>
+        <h2 class="section-title gap-title">What blocks the last mile, and how we clear it</h2>
         <p class="gap-intro">
           Five persistent barriers keep institutions from reaching India's deepest geographies.
           Locana's RIDE approach and local-node model remove them, and the same model solves the
@@ -346,7 +338,7 @@
       </div>
 
       <p class="gap-result reveal">
-        <strong>Result:</strong> verified, trusted last-mile delivery — in the local language, at scale
+        <strong>Result:</strong> verified, trusted last-mile delivery, in the local language, at scale
       </p>
 
     </div>
@@ -360,7 +352,7 @@
     <div class="container container-wide">
 
       <div class="section-header center reveal">
-        <h2 class="section-title">THE LOCANA PLATFORM</h2>
+        <h2 class="section-title">One platform, seven ways to work on the ground</h2>
         <p class="section-subtitle">
           An integrated ecosystem designed to solve last-mile delivery, data intelligence, and community inclusion at national scale.
         </p>
@@ -413,8 +405,8 @@
                   <span class="node-anchor-icon">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                       stroke-width="2.2">
-                      <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
-                      <line x1="1" y1="10" x2="23" y2="10"></line>
+                      <path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"></path>
+                      <path d="M9 17l5-5-5-5M14 12H3"></path>
                     </svg>
                   </span>
                   <span class="node-anchor-pill">
@@ -491,7 +483,7 @@
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                       stroke-width="2.2">
                       <path
-                        d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83">
+                        d="M3 21h18M6 17v-5M12 17V5M18 17V9">
                       </path>
                     </svg>
                   </span>
@@ -800,7 +792,7 @@
     <div class="container container-wide">
 
       <div class="section-header center conduit-section-header reveal">
-        <h2 class="section-title">WHO WE CONNECT → LOCANA → WHO WE REACH</h2>
+        <h2 class="section-title">We connect institutions with the communities they need to reach</h2>
         <p class="section-subtitle">
           Bridging institutions and decision-makers with grassroots communities through trusted local partners and technology.
         </p>
@@ -820,7 +812,7 @@
             <li class="conduit-item">
               <div class="conduit-item-icon">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M3 21h18M3 7v1a3 3 0 0 0 6 0V7m0 1a3 3 0 0 0 6 0V7m0 1a3 3 0 0 0 6 0V7M4 4h16l-2-2H6L4 4z"></path>
+                  <path d="M3 21h18M4 9h16M12 3l8 6H4l8-6zM6 12v6M10 12v6M14 12v6M18 12v6"></path>
                 </svg>
               </div>
               <div class="conduit-item-text">
@@ -930,9 +922,7 @@
             <li class="conduit-item">
               <div class="conduit-item-icon">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
-                  <line x1="8" y1="2" x2="8" y2="18"></line>
-                  <line x1="16" y1="6" x2="16" y2="22"></line>
+                  <path d="M12 21v-9M12 12c0-4 3-7 8-7 0 5-3 7-8 7zM12 16c0-3-2.5-5.5-7-5.5 0 4 2.5 5.5 7 5.5z"></path>
                 </svg>
               </div>
               <div class="conduit-item-text">
@@ -989,8 +979,7 @@
             <li class="conduit-item">
               <div class="conduit-item-icon">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <polyline points="12 6 12 12 14 14"></polyline>
+                  <path d="M4.5 4h15L21 9H3l1.5-5zM3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 12v8h14v-8M10 20v-4h4v4"></path>
                 </svg>
               </div>
               <div class="conduit-item-text">
@@ -1205,7 +1194,7 @@
     <div class="container container-wide">
 
       <div class="section-header center reveal">
-        <h2 class="section-title">WHY ORGANISATIONS TRUST LOCANA</h2>
+        <h2 class="section-title">Field work you can check, done with consent</h2>
         <p class="section-subtitle">
           Built from the ground up on verifiable quality, community respect, and transparent governance.
         </p>
@@ -1216,7 +1205,7 @@
         <div class="trust-card">
           <div class="trust-icon" style="background: rgba(23, 62, 154, 0.1); color: var(--brand-blue);">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              <path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12zM9 10l2.2 2.2L15 8.3"></path>
             </svg>
           </div>
           <h3 class="trust-title">Verified</h3>
@@ -1340,7 +1329,7 @@
     <div class="container">
       <div style="text-align: center; max-width: 820px; margin: 0 auto;" class="reveal">
         <h2 style="color: #FFFFFF; font-size: clamp(2.25rem, 4.5vw, 3.25rem); margin-bottom: 1.25rem;">
-          READY TO REACH THE LAST MILE?
+          Ready to reach the last mile?
         </h2>
         <p style="color: rgba(248,250,252,0.85); font-size: 1.125rem; line-height: 1.65; margin-bottom: 2rem;">
           Whether you need trusted local presence for research, verification, implementation, access, logistics or community engagement, Locana helps you reach the ground with confidence.
@@ -1458,6 +1447,7 @@
       </div>
     </div>
   </section>
+  </main>
 
   <!-- ========================================================================
        13. Global Footer
@@ -1469,7 +1459,7 @@
         <!-- Brand Column -->
         <div class="footer-brand">
           <div class="footer-logo-badge">
-            <img loading="lazy" decoding="async" src="assets/images/locana-connect-logo.webp" alt="Locana Connect Logo" class="footer-logo-img">
+            <img loading="lazy" decoding="async" src="assets/images/locana-connect-logo.webp" alt="Locana Connect Logo" width="1024" height="631" class="footer-logo-img">
           </div>
           <p>
             India's last-mile platform of local people and technology.
@@ -1492,7 +1482,7 @@
 
         <!-- 2. Services -->
         <div>
-          <h4 class="footer-heading">Services</h4>
+          <h3 class="footer-heading">Services</h3>
           <ul class="footer-links">
             <li><a href="services.html">Intelligence</a></li>
             <li><a href="services.html">Implementation</a></li>
@@ -1503,7 +1493,7 @@
 
         <!-- 3. Network -->
         <div>
-          <h4 class="footer-heading">Network</h4>
+          <h3 class="footer-heading">Network</h3>
           <ul class="footer-links">
             <li><a href="#who-we-connect">Who We Connect</a></li>
             <li><a href="#who-we-connect">Who We Reach</a></li>
@@ -1513,21 +1503,20 @@
 
         <!-- 5. About -->
         <div>
-          <h4 class="footer-heading">About</h4>
+          <h3 class="footer-heading">About</h3>
           <ul class="footer-links">
             <li><a href="about.html">About Locana</a></li>
             <li><a href="about.html#ethics">Ethical Charter</a></li>
-            <li><a href="about.html#privacy">Data & Privacy</a></li>
           </ul>
         </div>
 
         <!-- 6. Contact & Desk -->
         <div>
-          <h4 class="footer-heading">Contact Desk</h4>
+          <h3 class="footer-heading">Contact Desk</h3>
           <p style="font-size: 0.8125rem; color: rgba(248,250,252,0.7); line-height: 1.5; margin-bottom: 0.75rem;">
             Central Coordination / Deployment Desk
           </p>
-          <a href="mailto:contact@locana.network" style="color: var(--blue-400); font-family: var(--font-mono); font-size: 0.8125rem; display: block; margin-bottom: 0.75rem;">
+          <a href="mailto:contact@locana.network" style="color: var(--blue-400); font-size: 0.875rem; display: block; margin-bottom: 0.75rem;">
             contact@locana.network
           </a>
           <div style="display: flex; flex-direction: column; gap: 0.5rem;">

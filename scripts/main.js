@@ -17,6 +17,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initSmoothScroll();
 });
 
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
 /* ==========================================================================
    Navigation Bar Scroll & State Handler
    ========================================================================== */
@@ -44,29 +46,32 @@ function initMobileDrawer() {
   const drawer = document.querySelector('.mobile-drawer');
   if (!toggleBtn || !drawer) return;
 
+  const icon = (paths) => `
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+  const MENU_ICON = icon('<path d="M4 6h16M4 12h16M4 18h16"></path>');
+  const CLOSE_ICON = icon('<path d="M18 6L6 18M6 6l12 12"></path>');
+
+  const setOpen = (open) => {
+    drawer.classList.toggle('open', open);
+    toggleBtn.setAttribute('aria-expanded', String(open));
+    toggleBtn.innerHTML = open ? CLOSE_ICON : MENU_ICON;
+  };
+
+  setOpen(false);
+
   toggleBtn.addEventListener('click', () => {
-    drawer.classList.toggle('open');
-    const isOpen = drawer.classList.contains('open');
-    toggleBtn.setAttribute('aria-expanded', isOpen);
-    toggleBtn.innerHTML = isOpen ? `
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="18" y1="6" x2="6" y2="18"></line>
-        <line x1="6" y1="6" x2="18" y2="18"></line>
-      </svg>
-    ` : `
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="4" y1="12" x2="20" y2="12"></line>
-        <line x1="4" y1="6" x2="20" y2="6"></line>
-        <line x1="4" y1="18" x2="20" y2="18"></line>
-      </svg>
-    `;
+    setOpen(!drawer.classList.contains('open'));
   });
 
-  // Close drawer on link click
   drawer.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      drawer.classList.remove('open');
-    });
+    link.addEventListener('click', () => setOpen(false));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer.classList.contains('open')) {
+      setOpen(false);
+      toggleBtn.focus();
+    }
   });
 }
 
@@ -97,7 +102,7 @@ function initScrollReveal() {
    ========================================================================== */
 function initCounterUp() {
   const counters = document.querySelectorAll('[data-counter]');
-  if (!counters.length) return;
+  if (!counters.length || prefersReducedMotion.matches) return;
 
   const counterObserver = new IntersectionObserver((entries, obs) => {
     entries.forEach(entry => {
@@ -162,12 +167,6 @@ function initFaqAccordion() {
     };
 
     header.addEventListener('click', toggle);
-    header.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        toggle();
-      }
-    });
   });
 }
 
@@ -290,7 +289,6 @@ function initPlatformFilamentFlower() {
   // Filament flower configuration matching Framer component specs for 7 Platform Pillars
   const cfg = {
     lineColor: '#173E9A',
-    labelColor: '#0B2B6B',
     nodes: 140,
     petals: 7,
     curve: 0.88,
@@ -302,32 +300,20 @@ function initPlatformFilamentFlower() {
     waveDensity: 3,
     hoverPush: 90,
     hoverRadius: 280,
-    buildTime: 1.8,
-    showLabels: true,
-    labels: [
-      'GROUND TRUTH · VERIFICATION',
-      'ELEVATE · PROFESSIONAL SKILLING',
-      'SAGE · AI & ECONOMETRICS',
-      'ROOTS · 150+ DIALECTS',
-      'REACH · 225+ DISTRICTS',
-      'CONNECT · TWO-SIDED NETWORK',
-      'ACCESS · DPI & INCLUSION',
-      'RAPID DEPLOYMENT NETWORK'
-    ],
-    labelSize: 10,
-    trailingDots: false
+    buildTime: 1.8
   };
-
-  const LABEL_STACK = 'ui-monospace, "SF Mono", "Cascadia Code", "Roboto Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace';
 
   let W = 0, H = 0, cx = 0, cy = 0, R = 0, DPR = 1;
   let nodeList = [];
   let rot = 0, curveT = 0, energy = 0, lastT = 0;
-  let active = [], lastSpawn = 0;
   const mouse = { x: -9999, y: -9999, on: false };
   const SAMPLES = 24;
   let raf = 0;
   let isVisible = true;
+  let pointerInside = false;
+  let runUntil = 0;   // timestamp at which the motion starts to settle
+  let speed = 0;      // 0 = still, 1 = full motion
+  let waveT = 0;
 
   function buildNodes(n) {
     nodeList = [];
@@ -364,8 +350,8 @@ function initPlatformFilamentFlower() {
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     cx = W * 0.5;
     cy = H * 0.5;
-    // Narrow screens: tighter orbit so side node pills stay inside the viewport
-    R = W < 640 ? W * 0.34 : Math.min(W, H) * 0.35;
+    // Narrow screens: wide enough that the 44px pills never overlap
+    R = W < 640 ? Math.max(120, W * 0.39) : Math.min(W, H) * 0.35;
 
     if (trackEl) {
       trackEl.style.width = `${R * 2}px`;
@@ -375,22 +361,21 @@ function initPlatformFilamentFlower() {
     positionNodesOnOrbit();
   }
 
-  function render(t, animate) {
-    const dt = lastT ? Math.min(t - lastT, 50) : 16;
-    lastT = t;
+  function render(dt) {
 
     if (nodeList.length !== (cfg.nodes | 0)) {
       buildNodes(cfg.nodes | 0);
     }
 
-    if (animate) {
-      rot += cfg.spin * 0.016;
-      curveT += (dt / 1000) * cfg.drift;
+    if (speed > 0) {
+      rot += cfg.spin * 0.016 * speed;
+      curveT += (dt / 1000) * cfg.drift * speed;
+      waveT += (dt / 1000) * speed;
       energy += (mouse.on ? 1 : -1) * (dt / 1000) / (mouse.on ? cfg.buildTime : 0.9);
       energy = Math.max(0, Math.min(1, energy));
     }
 
-    const ws = (t / 1000) * cfg.waveSpeed;
+    const ws = waveT * cfg.waveSpeed;
     const dotR = Math.max(1.8, R * 0.009);
 
     ctx.clearRect(0, 0, W, H);
@@ -468,56 +453,39 @@ function initPlatformFilamentFlower() {
       ctx.globalAlpha = 1;
     }
 
-    // Process labels drifting around the perimeter
-    if (cfg.showLabels && cfg.labels && cfg.labels.length) {
-      active = active.filter(l => t - l.born < l.life);
-      if (animate && t - lastSpawn > 800 && active.length < 4) {
-        lastSpawn = t;
-        let ang = null;
-        for (let tries = 0; tries < 14; tries++) {
-          const cand = Math.random() * Math.PI * 2;
-          let ok = true;
-          for (const l of active) {
-            const d = Math.abs(((cand - l.ang + Math.PI) % (Math.PI * 2)) - Math.PI);
-            if (d < 0.65) { ok = false; break; }
-          }
-          if (ok) { ang = cand; break; }
-        }
-        if (ang !== null) {
-          active.push({
-            text: cfg.labels[Math.random() * cfg.labels.length | 0],
-            ang,
-            born: t,
-            life: 2000 + Math.random() * 1500
-          });
-        }
-      }
+  }
 
-      const px = Math.max(8, Math.min(cfg.labelSize || 10, R * 0.042));
-      ctx.font = `${px.toFixed(0)}px ${LABEL_STACK}`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
+  // Motion runs briefly when the diagram appears or a pillar is chosen, and
+  // while the pointer is over it. It then eases to a stop.
+  function loop(t) {
+    raf = 0;
+    if (!isVisible) return;
+    const dt = lastT ? Math.min(t - lastT, 50) : 16;
+    lastT = t;
+    const moving = pointerInside || t < runUntil;
+    speed += ((moving ? 1 : 0) - speed) * Math.min(1, dt / 350);
+    if (!moving && speed < 0.01) speed = 0;
+    render(dt);
+    if (moving || speed > 0) raf = requestAnimationFrame(loop);
+  }
 
-      for (const l of active) {
-        const age = t - l.born;
-        const u = Math.max(0, Math.min(1, age / l.life));
-        const fade = Math.sin(u * Math.PI);
-        const curA = l.ang + rot * 0.4;
-        const lx = cx + Math.cos(curA) * (R * 1.08);
-        const ly = cy + Math.sin(curA) * (R * 1.08);
-
-        ctx.fillStyle = cfg.labelColor || '#0B2B6B';
-        ctx.globalAlpha = 0.85 * fade;
-        ctx.fillText(l.text, lx, ly);
-      }
-      ctx.globalAlpha = 1;
+  function kick() {
+    if (prefersReducedMotion.matches) {
+      speed = 0;
+      render(0);
+      return;
+    }
+    runUntil = performance.now() + 3000;
+    if (!raf && isVisible) {
+      lastT = 0;
+      raf = requestAnimationFrame(loop);
     }
   }
 
-  function loop(t) {
-    if (!isVisible) return;
-    render(t, true);
-    raf = requestAnimationFrame(loop);
+  // Resizing clears the canvas, so redraw the current frame straight away.
+  function resize() {
+    measure();
+    render(0);
   }
 
   // Pointer interaction
@@ -530,7 +498,9 @@ function initPlatformFilamentFlower() {
   }
 
   wrap.addEventListener('pointerenter', (e) => {
+    pointerInside = true;
     updatePointer(e);
+    kick();
   });
 
   wrap.addEventListener('pointermove', (e) => {
@@ -538,6 +508,7 @@ function initPlatformFilamentFlower() {
   });
 
   wrap.addEventListener('pointerleave', () => {
+    pointerInside = false;
     mouse.on = false;
   });
 
@@ -548,7 +519,7 @@ function initPlatformFilamentFlower() {
 
     if (data.strokeColor) {
       cfg.lineColor = data.strokeColor;
-      cfg.labelColor = data.strokeColor;
+      kick();
     }
 
     // Update active node styling
@@ -615,7 +586,7 @@ function initPlatformFilamentFlower() {
 
     item.addEventListener('mouseleave', () => {
       const currentActiveItem = document.querySelector('#platform-orbit-items .node-orbit-item.active');
-      if (currentActiveItem) {
+      if (currentActiveItem && pointerInside) {
         const angleDeg = parseFloat(currentActiveItem.getAttribute('data-angle')) || 0;
         const rad = (angleDeg * Math.PI) / 180;
         mouse.x = cx + Math.cos(rad) * R * 0.85;
@@ -629,18 +600,15 @@ function initPlatformFilamentFlower() {
 
   // ResizeObserver for reliable canvas dimensions
   if (window.ResizeObserver) {
-    const ro = new ResizeObserver(() => {
-      measure();
-    });
-    ro.observe(wrap);
+    new ResizeObserver(resize).observe(wrap);
   }
 
   // IntersectionObserver for performance
   if (window.IntersectionObserver) {
     const observer = new IntersectionObserver((entries) => {
       isVisible = entries[0].isIntersecting;
-      if (isVisible && !raf) {
-        raf = requestAnimationFrame(loop);
+      if (isVisible) {
+        kick();
       } else if (!isVisible && raf) {
         cancelAnimationFrame(raf);
         raf = 0;
@@ -649,11 +617,10 @@ function initPlatformFilamentFlower() {
     observer.observe(wrap);
   }
 
-  window.addEventListener('resize', measure, { passive: true });
+  window.addEventListener('resize', resize, { passive: true });
 
   measure();
   buildNodes(cfg.nodes);
-  raf = requestAnimationFrame(loop);
 
   // Initial display setup
   updateDetails('ground-truth');
@@ -1089,7 +1056,7 @@ function initSmoothScroll() {
 
         window.scrollTo({
           top: offsetPosition,
-          behavior: 'smooth'
+          behavior: prefersReducedMotion.matches ? 'auto' : 'smooth'
         });
       }
     });
