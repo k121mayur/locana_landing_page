@@ -66,7 +66,7 @@ def verify():
     print('PASS: Zero prohibited/unverified absolute claims found across all pages')
 
     # 5. Core Numbers check
-    numbers = ['2,100+', '18+', '27+', '780+', '150+']
+    numbers = ['2,100+', '18+', '27+', '725+', '150+']
     for n in numbers:
         if n not in html:
             print(f'FAIL: Metric "{n}" not found in index.html')
